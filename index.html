@@ -75,15 +75,21 @@
     <div class="reward">🎁 50 Din Baad Free Unlimited Pani Puri!</div>
     <div id="cnew">
       <input id="cn" placeholder="Apna naam likhein" maxlength="30">
-      <button class="btn" id="cb">Mera Card Banayein</button>
+      <input id="cp" placeholder="Mobile number (10 ank)" inputmode="numeric" maxlength="10">
+      <p style="font-size:12px;margin-top:4px">Aapka number sirf loyalty card ke liye hai.</p>
+      <button class="btn" id="cb">Register karein aur ID payein</button>
       <details><summary>Pehle se card hai? ID se kholein</summary>
-        <input id="xi" placeholder="Card ID (jaise APK7M2X)" maxlength="7"><input id="xn" placeholder="Naam" maxlength="30"><input id="xk" placeholder="5 ank ka code" inputmode="numeric" maxlength="5">
+        <input id="xi" placeholder="Card ID (jaise AYUSH8823)" maxlength="12"><input id="xn" placeholder="Naam" maxlength="30"><input id="xk" placeholder="5 ank ka code" inputmode="numeric" maxlength="5">
         <button class="btn" id="xb">Card kholein</button>
       </details>
       <p id="xm" style="font-size:14px;margin-top:8px"></p>
     </div>
     <div id="cview" hidden>
       <div style="text-align:center"><img id="cq" class="qrb" alt="Aapka QR"><div id="cnm" style="font-weight:700"></div><div class="cid" id="cid"></div></div>
+      <div id="cs" style="text-align:center"><p style="font-size:13px;margin-top:8px">Apni ID apne number par bhejein, taaki yaad rahe:</p>
+        <a class="btn" id="cwa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">📲 ID WhatsApp par bhejein</a>
+        <a class="btn alt" id="csm" style="display:block;text-align:center;text-decoration:none">✉️ ID SMS se bhejein</a>
+        <a class="btn" id="cshop" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">🏪 Dukan ko register batayein</a></div>
       <div class="lgrid" id="lg" style="margin-top:14px"></div>
       <div class="lbar"><i id="lp"></i></div>
       <div class="row"><span><b id="lc">0</b> / 50 din</span></div>
@@ -93,22 +99,30 @@
       <p id="cm" style="font-size:14px;margin-top:6px"></p>
     </div>
   </div>
-  <p class="center" style="margin-top:12px;font-size:15px">Card banayein, dukan par apna QR dikhayein. Dukandar scan karega tabhi aapka din +1 hoga (roz sirf 1 din). 50 din poore hone ke baad free unlimited pani puri!</p>
+  <p class="center" style="margin-top:12px;font-size:15px">Naam aur mobile number se register karein, aapko aapke naam wali ID milegi. Dukan par apna QR dikhayein. Dukandar scan karega tabhi aapka din +1 hoga (roz sirf 1 din). 50 din poore hone ke baad free unlimited pani puri!</p>
 </section>
 
 <section id="scanner">
   <h2 class="center">Dukandar <span>Scanner</span></h2>
+  <div id="slock" class="center">
+    <p style="font-size:14px">🔒 Ye hissa sirf dukandar ke liye hai. Password daalein.</p>
+    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="spw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn alt" id="sgo" style="margin:6px 0">Kholein</button></div>
+    <p id="smsg" style="font-size:14px"></p>
+  </div>
+  <div id="sbody" hidden>
   <p class="center" style="font-size:14px">Sirf dukandar ke liye. Customer ka QR scan karein, din +1 ho jayega (roz sirf 1 baar).</p>
   <div class="center">
     <video id="sv" playsinline muted hidden style="width:100%;max-width:340px;border-radius:16px"></video>
     <div><button class="btn alt" id="sc">📷 Scan shuru karein</button><label class="btn" style="cursor:pointer">🖼️ Photo se scan<input id="sf" type="file" accept="image/*" capture="environment" hidden></label></div>
-    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="mi" placeholder="ya Card ID daalein" maxlength="7"><button class="btn" id="mb" style="margin:6px 0;white-space:nowrap">Din +1</button></div>
+    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="mi" placeholder="ya Card ID daalein" maxlength="12"><button class="btn" id="mb" style="margin:6px 0;white-space:nowrap">Din +1</button></div>
   </div>
   <div class="res" id="res" hidden><b id="rt"></b><div id="rd"></div><div class="big" id="rcd"></div><div id="rh" style="font-size:13px"></div></div>
   <h3 style="margin-top:18px">Ledger (<span id="lt">0</span> customer)</h3>
   <div id="lst"></div>
   <button class="btn alt" id="lcp">Ledger copy karein</button>
   <p id="lcm" style="font-size:13px"></p>
+  <button class="btn" id="slk" style="background:#c0392b;color:#fff">🔒 Scanner band karein</button>
+  </div>
 </section>
 
 <section id="rating">

@@ -1,69 +1,115 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="icon" href="logo.webp" type="logo.webp">
+<meta name="description" content="Ayush Panipuri and Chaat Corner, Harhua Chauraha, Varanasi. Fresh pani puri, dahi puri, sev puri, chaat, momo and manchurian. Open 1 PM to 9 PM. Order online, 50-day loyalty card.">
+<meta name="theme-color" content="#3f5a1e">
+<meta property="og:title" content="Ayush Panipuri and Chaat Corner, Varanasi">
+<meta property="og:description" content="Pani Puri Flavours King. The King of Chaat. Order online from Harhua, Varanasi.">
 <title>Ayush Panipuri and Chaat Corner – Harhua, Varanasi</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
-<video id="bgv" autoplay muted loop playsinline preload="auto" aria-hidden="true" src="background-video.mp4"></video><div class="shade"></div>
+<video id="bgv" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="background-video.mp4" type="video/mp4"><source src="assets/background-video.mp4" type="video/mp4"></video><div class="shade"></div>
 <header>
   <div class="logo"><img class="llogo" src="logo.webp" alt="Logo"><div>Ayush Panipuri<small>& CHAAT CORNER</small></div></div>
+  <button type="button" class="btn onow" style="margin:0 0 0 auto;padding:8px 14px;font-size:14px">🛒 Order Now</button>
+  <button type="button" class="tbtn" id="th">🌙</button>
   <button class="burger" id="bg" aria-label="Menu">☰</button>
-  <nav id="nv"><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#loyalty">Loyalty Card</a><a href="#rating">Rating</a><a href="#address">Address</a></nav>
+  <nav id="nv"><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#order">Order</a><a href="#events">Events</a><a href="#loyalty">Loyalty Card</a><a href="#rating">Rating</a><a href="#address">Address</a></nav>
 </header>
 <main>
 
 <section class="hero" id="home">
   <img class="biglogo" src="logo.webp" alt="Ayush Pani Puri and Chaat Corner logo">
   <h1>Ayush Panipuri<br>and Chaat Corner</h1>
-  <p class="shayari">मन को जब कुछ और ना भाएं.. तब एक प्लेट पानी पूरी जरूर खाएं.. 😋</p>
-  <a class="btn" href="tel:+918081177892">📞 Order Now</a><a class="btn alt" href="#menu">Menu Dekhein</a>
-  <p style="margin-top:10px;font-weight:800">📦 Minimum packing order ₹100 only</p>
+  <p class="shayari" lang="hi">एक प्लेट पानी पूरी, और सारी थकान दूर! 😋<br>चटपटा स्वाद, बनारसी अंदाज़, एक बार खाओगे तो रोज़ आओगे!</p>
+  <button type="button" class="btn onow">🛒 Order Now</button><a class="btn" href="tel:+918081177892">📞 Call Now</a><a class="btn alt" href="#menu">View Menu</a>
+  <p style="margin-top:10px;font-weight:800">📦 Minimum order: ₹200</p>
+  <p style="font-weight:800">🕐 Open: 1:00 PM to 9:00 PM</p>
 </section>
 
-<div class="marq"><span>Pani Puri Flavours King. Chaat Ka Badshah. Pani Puri Flavours King. Chaat Ka Badshah. Pani Puri Flavours King. Chaat Ka Badshah. Pani Puri Flavours King. Chaat Ka Badshah. </span></div>
+<div class="marq"><span>Pani Puri Flavours King. The King of Chaat. Pani Puri Flavours King. The King of Chaat. Pani Puri Flavours King. The King of Chaat. Pani Puri Flavours King. The King of Chaat. </span></div>
 
 <section id="about">
   <div class="tag">ABOUT US</div>
   <h2>Pani Puri<br><span>Flavours King</span></h2>
-  <p>Ayush Panipuri and Chaat Corner mein aapka swagat hai! Harhua Chauraha, Varanasi par hum roz taaza pani puri aur chatpati chaat banate hain, apne khaas masale aur teekhe-meethe paani ke saath. Har plate mein asli street food ka swaad aur apnepan ki khushboo milti hai.</p>
+  <p>Ayush Panipuri and Chaat Corner mein aapka dil se swagat hai! 😋 Harhua Chauraha, Varanasi par roz banti hai taaza, kurkuri pani puri aur aisi chatpati chaat ki ungliyan chaatte reh jaoge. Hamara secret masala aur teekha-meetha paani... ek puri muh mein gayi, to dil bolega “Bhaiya, ek aur!” Asli Banarasi street food ka mazaa, poore apnepan ke saath. Diet kal se, aaj to pani puri! 🤤</p>
   <div class="feat">
     <div><i>💰</i>Best Value</div><div><i>🏆</i>High Quality</div>
     <div><i>🥗</i>Always Fresh</div><div><i>👍</i>Easy to Order</div>
   </div>
-  <p style="margin-top:18px"><b>Proprietor:</b> Ayush Gupta</p>
 </section>
 
 <section id="menu">
   <h2 class="center">Our <span>Menu</span></h2>
   <div class="slider" id="sl">
-    <div class="item"><div class="ph">🥟</div><h3>Pani Puri</h3><p>Kurkuri puri, teekha-meetha paani aur masaledar aloo.</p></div>
-    <div class="item"><div class="ph">🥣</div><h3>Dahi Puri</h3><p>Thandi dahi, meethi chutney aur sev ka mazedaar mel.</p></div>
-    <div class="item"><div class="ph">🍘</div><h3>Sev Puri</h3><p>Crispy puri par sev, pyaaz aur chatpati chutney.</p></div>
-    <div class="item"><div class="ph">🍲</div><h3>Bhel Puri</h3><p>Murmura, sev aur chutney ka tangy, crunchy swaad.</p></div>
-    <div class="item"><div class="ph">🧆</div><h3>Raj Kachori</h3><p>Badi kurkuri kachori, dahi, chutney aur masalon se bhari.</p></div>
-    <div class="item"><div class="ph">🥔</div><h3>Aloo Tikki Chaat</h3><p>Garma-garam tikki, dahi aur imli ki chutney ke saath.</p></div>
-    <div class="item"><div class="ph">🥟</div><h3>Momo</h3><p>Garam steamed momo, teekhi laal chutney ke saath.</p></div>
-    <div class="item"><div class="ph">🍜</div><h3>Manchurian</h3><p>Chatpata, masaledar Manchurian, ekdum street-style.</p></div>
+    <div class="item"><div class="ph">🥟</div><h3>Pani Puri</h3><div class="price">₹20 / plate · 10 puri</div><p>Crispy puris, spicy-sweet water and masala potatoes.</p></div>
+    <div class="item"><div class="ph">🥣</div><h3>Dahi Puri</h3><div class="price">₹25 / plate</div><p>A tasty mix of chilled curd, sweet chutney and sev.</p></div>
+    <div class="item"><div class="ph">🍘</div><h3>Sev Puri</h3><div class="price">₹20 / plate</div><p>Crispy puris topped with sev, onion and tangy chutney.</p></div>
+    <div class="item"><div class="ph">🧀</div><h3>Paneer Chaat</h3><div class="price">₹25 / plate</div><p>Soft paneer cubes with curd, chutney and tangy spices.</p></div>
+    <div class="item"><div class="ph">🥔</div><h3>Aloo Tikki Chaat</h3><div class="price">₹25 / plate</div><p>Hot potato tikki with curd and tamarind chutney.</p></div>
+    <div class="item"><div class="ph">🥟</div><h3>Momo</h3><div class="price">₹20 / plate · 5 pieces</div><p>Hot steamed momos with spicy red chutney.</p></div>
+    <div class="item"><div class="ph">🍜</div><h3>Manchurian</h3><div class="price">₹20 / plate</div><p>Tangy, spicy street-style Manchurian.</p></div>
   </div>
   <div class="dots" id="dt"></div>
 </section>
 
 <section>
-  <h2 class="center">Hamare <span>Khaas Items</span></h2>
+  <h2 class="center">Our <span>Special Items</span></h2>
   <div class="circ">
-    <div><i>🥟</i>Pani Puri</div><div><i>🥣</i>Dahi Puri</div><div><i>🧆</i>Raj Kachori</div><div><i>🥔</i>Aloo Tikki</div><div><i>🍲</i>Bhel Puri</div>
+    <div><i>🥟</i>Pani Puri</div><div><i>🥣</i>Dahi Puri</div><div><i>🥔</i>Aloo Tikki</div><div><i>🧀</i>Paneer Chaat</div>
   </div>
 </section>
 
+<section id="order" class="center">
+  <h2>Place Your <span>Order</span></h2>
+  <button type="button" class="btn" id="oopen">🛒 Order Now</button>
+</section>
+<dialog id="odlg" aria-label="Order form">
+  <div class="obody">
+    <h4>1. YOUR ORDER</h4><div id="ol"></div>
+    <p id="ot" style="font-weight:800;font-size:18px">Total: ₹0</p>
+    <h4>2. YOUR DETAILS</h4>
+    <div class="two"><label>Name *<input id="on" maxlength="30"></label><label>Mobile number *<input id="om" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label></div>
+    <label>Email (optional)<input id="oem" type="email" maxlength="60"></label>
+    <h4>3. DELIVERY ADDRESS</h4>
+    <label>Full address *<textarea id="oa" rows="3" placeholder="House number, street, area, landmark"></textarea></label>
+    <div class="two"><label>Village / City *<input id="oc" maxlength="40"></label><label>District *<input id="odi" value="Varanasi" maxlength="40"></label></div>
+    <div class="two"><label>State *<select id="os"><option>Uttar Pradesh</option></select></label><label>Pincode *<input id="op" inputmode="numeric" maxlength="6"></label></div>
+    <iframe id="gm" title="Your address on Google Map" hidden style="width:100%;height:240px;border:0;border-radius:14px"></iframe>
+    <button type="button" class="btn" id="osm">Show on Map</button><button type="button" class="btn" id="ogd">Get Directions</button>
+    <p>📍 Delivery only within 5 km of Dhaneshri, Harhua.</p>
+    <button type="button" class="btn alt" id="og">Use My Current Location</button>
+    <div id="map"></div>
+    <p id="od">Location not selected yet.</p>
+    <h4>4. PAYMENT</h4>
+    <label class="pay"><input type="radio" name="pm" value="cod" checked> Cash on Delivery</label>
+    <label class="pay"><input type="radio" name="pm" value="upi"> Pay now with UPI</label>
+    <div id="upib" hidden class="center">
+      <div id="upg" hidden>
+        <a class="btn" id="upp" href="#">PhonePe</a><a class="btn" id="upgp" href="#">Google Pay</a><a class="btn" id="upt" href="#">Paytm</a>
+      </div>
+      <a class="btn alt" id="upia" href="#" hidden>Other UPI app</a>
+      <img id="upiq" alt="UPI payment QR code" hidden style="width:200px;height:200px;background:#fff;padding:8px;border-radius:12px;image-rendering:pixelated;margin:8px auto;display:block">
+      <p>UPI ID: <b>paytmqr72non5@ptys</b><br>Ayush Gupta</p>
+      <label class="pay"><input type="checkbox" id="opd"> I have paid</label>
+      <p>After paying, please send the payment screenshot on WhatsApp.</p>
+    </div>
+    <textarea id="ox" rows="2" placeholder="Special instructions (optional)"></textarea>
+    <p>📦 Minimum order: ₹200</p>
+  </div>
+  <div class="ofoot"><p id="oe" role="alert"></p><button type="button" class="btn" id="ob">Send Order on WhatsApp</button><button type="button" class="btn" id="ocl">Close</button></div>
+</dialog>
+
 <section id="events">
   <div class="events">
-    <h3>🎉 Shaadi & Event Orders</h3>
-    <p style="margin:8px 0 14px">Shaadi, party ya kisi bhi function ke liye hum pani puri aur chaat ke orders lete hain. Bade order ke liye pehle call karein.</p>
-    <a class="btn" href="https://wa.me/918081177892?text=Namaste%2C%20mujhe%20event%20ke%20liye%20order%20dena%20hai." target="_blank" rel="noopener">WhatsApp par baat karein</a>
+    <h3>🎉 Wedding & Event Orders</h3>
+    <p style="margin:8px 0 14px">We take pani puri and chaat orders for weddings, parties and all functions. For large orders, please call in advance.</p>
+    <a class="btn" href="https://wa.me/918081177892?text=Hello%2C%20I%20want%20to%20place%20an%20event%20order." target="_blank" rel="noopener">Chat on WhatsApp</a>
   </div>
 </section>
 
@@ -71,69 +117,68 @@
   <h2 class="center">50 Days <span>Loyalty Card</span></h2>
   <div class="lcard">
     <div class="lh"><img id="ll" alt="Logo"><div><b>Ayush Panipuri<br>and Chaat Corner</b><small>LOYALTY CARD</small></div></div>
-    <div class="l100"><span>50</span>DIN KA CARD</div>
-    <div class="reward">🎁 50 Din Baad Free Unlimited Pani Puri!</div>
+    <div class="l100"><span>50</span>DAY CARD</div>
+    <div class="reward">🎁 Free Unlimited Pani Puri after 50 Days!</div>
     <div id="cnew">
-      <input id="cn" placeholder="Apna naam likhein" maxlength="30">
-      <input id="cp" placeholder="Mobile number (10 ank)" inputmode="numeric" maxlength="10">
-      <p style="font-size:12px;margin-top:4px">Aapka number sirf loyalty card ke liye hai.</p>
-      <button class="btn" id="cb">Register karein aur ID payein</button>
-      <details><summary>Pehle se card hai? ID se kholein</summary>
-        <input id="xi" placeholder="Card ID (jaise AYUSH8823)" maxlength="12"><input id="xn" placeholder="Naam" maxlength="30"><input id="xk" placeholder="5 ank ka code" inputmode="numeric" maxlength="5">
-        <button class="btn" id="xb">Card kholein</button>
+      <input id="cn" placeholder="Enter your name" maxlength="30">
+      <input id="cmob" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10">
+      <button class="btn" id="cb">Create My Card</button>
+      <details><summary>Already have a card? Open with ID</summary>
+        <input id="xi" placeholder="Card ID (e.g. APK7M2X)" maxlength="7"><input id="xn" placeholder="Name" maxlength="30"><input id="xk" placeholder="5-digit code" inputmode="numeric" maxlength="5">
+        <button class="btn" id="xb">Open Card</button>
       </details>
       <p id="xm" style="font-size:14px;margin-top:8px"></p>
     </div>
     <div id="cview" hidden>
-      <div style="text-align:center"><img id="cq" class="qrb" alt="Aapka QR"><div id="cnm" style="font-weight:700"></div><div class="cid" id="cid"></div></div>
-      <div id="cs" style="text-align:center"><p style="font-size:13px;margin-top:8px">Apni ID apne number par bhejein, taaki yaad rahe:</p>
-        <a class="btn" id="cwa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">📲 ID WhatsApp par bhejein</a>
-        <a class="btn alt" id="csm" style="display:block;text-align:center;text-decoration:none">✉️ ID SMS se bhejein</a>
-        <a class="btn" id="cshop" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">🏪 Dukan ko register batayein</a></div>
+      <div style="text-align:center"><img id="cq" class="qrb" alt="Your QR code"><div id="cnm" style="font-weight:700"></div><div class="cid" id="cid"></div></div>
       <div class="lgrid" id="lg" style="margin-top:14px"></div>
       <div class="lbar"><i id="lp"></i></div>
-      <div class="row"><span><b id="lc">0</b> / 50 din</span></div>
+      <div class="row"><span><b id="lc">0</b> / 50 days</span></div>
       <p id="lm" style="margin-top:8px;font-size:14px"></p>
-      <input id="ck" placeholder="Dukan se mila 5 ank ka code" inputmode="numeric" maxlength="5">
-      <button class="btn" id="ckb">Din update karein</button>
+      <input id="ck" placeholder="5-digit code from the shop" inputmode="numeric" maxlength="5">
+      <button class="btn" id="ckb">Update Days</button>
       <p id="cm" style="font-size:14px;margin-top:6px"></p>
     </div>
   </div>
-  <p class="center" style="margin-top:12px;font-size:15px">Naam aur mobile number se register karein, aapko aapke naam wali ID milegi. Dukan par apna QR dikhayein. Dukandar scan karega tabhi aapka din +1 hoga (roz sirf 1 din). 50 din poore hone ke baad free unlimited pani puri!</p>
+  <p class="center" style="margin-top:12px;font-size:15px">Create your card and show your QR at the shop. Your count goes up by 1 only when the shopkeeper scans it (once a day). Get free unlimited pani puri after 50 days!</p>
+  <div class="ownerbox"><figure class="owner"><img src="owner.jpg?v=2" alt="Ayush Gupta serving pani puri at Ayush Panipuri and Chaat Corner"><figcaption><b>Ayush Gupta</b><br>Owner</figcaption></figure><div class="otext"><h3>Meet the Owner</h3>
+<p>Hello, I'm <b>Ayush Gupta</b>, the owner of Ayush Panipuri and Chaat Corner. I started at a small street cart in Harhua, Varanasi, with one dream: to serve pani puri and chaat that people remember.</p>
+<p>Every day we make fresh puris, spicy-sweet pani and our own special masala with clean ingredients and a lot of love. From pani puri to momo, every plate is served fresh at a fair price. We also take wedding and party orders.</p>
+<p><b>Come by, taste it once, and you'll be back for more!</b></p></div></div>
 </section>
 
 <section id="scanner">
-  <h2 class="center">Dukandar <span>Scanner</span></h2>
-  <div id="slock" class="center">
-    <p style="font-size:14px">🔒 Ye hissa sirf dukandar ke liye hai. Password daalein.</p>
-    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="spw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn alt" id="sgo" style="margin:6px 0">Kholein</button></div>
-    <p id="smsg" style="font-size:14px"></p>
+  <h2 class="center">Shop Owner <span>Scanner</span></h2>
+  <p class="center" style="font-size:14px">For the shop owner only. Scan the customer's QR to add 1 day (once a day).</p>
+  <div class="center" id="lock">
+    <input id="pw" type="password" placeholder="Enter password" autocomplete="off" autocapitalize="characters" style="max-width:340px">
+    <div><button class="btn" id="pwb">🔓 Open Scanner</button></div>
+    <p id="pwm" style="font-size:14px"></p>
   </div>
-  <div id="sbody" hidden>
-  <p class="center" style="font-size:14px">Sirf dukandar ke liye. Customer ka QR scan karein, din +1 ho jayega (roz sirf 1 baar).</p>
+  <div id="owner" hidden>
   <div class="center">
     <video id="sv" playsinline muted hidden style="width:100%;max-width:340px;border-radius:16px"></video>
-    <div><button class="btn alt" id="sc">📷 Scan shuru karein</button><label class="btn" style="cursor:pointer">🖼️ Photo se scan<input id="sf" type="file" accept="image/*" capture="environment" hidden></label></div>
-    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="mi" placeholder="ya Card ID daalein" maxlength="12"><button class="btn" id="mb" style="margin:6px 0;white-space:nowrap">Din +1</button></div>
+    <div><button class="btn alt" id="sc">📷 Start Scan</button><label class="btn" style="cursor:pointer">🖼️ Scan from Photo<input id="sf" type="file" accept="image/*" capture="environment" hidden></label></div>
+    <div style="display:flex;gap:8px;max-width:340px;margin:8px auto"><input id="mi" placeholder="or enter Card ID" maxlength="7"><button class="btn" id="mb" style="margin:6px 0;white-space:nowrap">Day +1</button></div>
   </div>
   <div class="res" id="res" hidden><b id="rt"></b><div id="rd"></div><div class="big" id="rcd"></div><div id="rh" style="font-size:13px"></div></div>
-  <h3 style="margin-top:18px">Ledger (<span id="lt">0</span> customer)</h3>
+  <h3 style="margin-top:18px">Ledger (<span id="lt">0</span> customers)</h3>
   <div id="lst"></div>
-  <button class="btn alt" id="lcp">Ledger copy karein</button>
+  <button class="btn alt" id="lcp">Copy Ledger</button>
   <p id="lcm" style="font-size:13px"></p>
-  <button class="btn" id="slk" style="background:#c0392b;color:#fff">🔒 Scanner band karein</button>
+  <button class="btn" id="lockb">🔒 Lock</button>
   </div>
 </section>
 
 <section id="rating">
-  <h2 class="center">Customer <span>Rating</span></h2>
+  <h2 class="center">Dil Ki <span>Baat</span></h2>
   <div class="center">
     <div class="stars" id="st"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></div>
-    <p style="font-weight:700;margin-top:6px">Aapko kaisa laga?</p>
-    <div class="smil" id="sm"><button type="button" aria-label="Bahut badhiya">😍</button><button type="button" aria-label="Mazedaar">😋</button><button type="button" aria-label="Accha">🙂</button><button type="button" aria-label="Theek">😐</button><button type="button" aria-label="Pasand nahi aaya">😞</button></div>
-    <input id="rn" placeholder="Aapka naam">
-    <textarea id="rc" rows="3" placeholder="Aapko kaisa laga? Yahan likhein"></textarea>
-    <button class="btn" id="rs">Submit your genuine rating</button>
+    <p style="font-weight:700;margin-top:6px">Kaisa laga aapko? 😋 Kal phir se aana aur apni rating dijiye!</p>
+    <div class="smil" id="sm"><button type="button" aria-label="Excellent">😍</button><button type="button" aria-label="Delicious">😋</button><button type="button" aria-label="Good">🙂</button><button type="button" aria-label="Okay">😐</button><button type="button" aria-label="Did not like it">😞</button></div>
+    <input id="rn" placeholder="Your name">
+    <textarea id="rc" rows="3" placeholder="Bindaas likhiye... pani teekha laga ya dil hi jeet liya?"></textarea>
+    <button class="btn" id="rs">Maza aaya kha kar? Apni rating dijiye ⭐</button>
     <p id="rm" style="font-size:14px;color:var(--mut)"></p>
   </div>
   <div id="rl"></div>
@@ -144,7 +189,8 @@
   <h2><span>Address</span></h2>
   <p>📍 Harhua Chauraha, Pillar no. 16, Varanasi</p>
   <p>📞 <a href="tel:+918081177892" style="color:var(--g);font-weight:700">8081177892</a> &nbsp;|&nbsp; <a href="tel:+918957335782" style="color:var(--g);font-weight:700">8957335782</a></p>
-  <p>📦 <b>Minimum packing order: ₹100 only</b></p>
+  <p>📦 <b>Minimum order: ₹200</b></p>
+  <p>🕐 <b>Open: 1:00 PM to 9:00 PM</b></p>
   <div style="margin-top:14px">
     <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Harhua+Chauraha+Varanasi" target="_blank" rel="noopener">🗺️ Get Directions</a>
     <a class="btn" href="tel:+918081177892">📞 Call Now</a>
@@ -160,7 +206,8 @@
     <p><a class="l" href="#menu">Menu</a><a class="l" href="#about">About Us</a><a class="l" href="#address">Contact Us</a><a class="l" href="#scanner">Owner Scanner</a></p>
     <p style="margin-top:12px">Harhua Chauraha, Pillar no. 16, Varanasi</p>
     <p>We are just a call away: 8081177892, 8957335782</p>
-    <p>📦 Minimum packing order: ₹100 only</p>
+    <p>🕐 Open: 1:00 PM to 9:00 PM</p>
+    <p>📦 Minimum order: ₹200</p>
     <p class="copy">© 2026 Ayush Panipuri and Chaat Corner. All rights reserved.</p>
   </div>
 </footer>
@@ -168,6 +215,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

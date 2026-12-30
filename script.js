@@ -110,6 +110,7 @@ function payUI(){
   var qs=url.split('?')[1];g('upia').textContent='Other UPI app (₹'+t+')';g('upia').href=url;g('upp').href='phonepe://pay?'+qs;g('upgp').href='gpay://upi/pay?'+qs;g('upt').href='paytmmp://pay?'+qs;
 }
 document.querySelectorAll('input[name=pm]').forEach(function(r){r.onchange=payUI});
+  g('osc').onchange=function(){var f=this.files[0],p=g('osp');if(p.dataset.u){URL.revokeObjectURL(p.dataset.u);p.dataset.u=''}if(f&&/^image\//.test(f.type)){p.dataset.u=URL.createObjectURL(f);p.src=p.dataset.u;p.hidden=false}else{p.hidden=true;p.removeAttribute('src')}};
 window.apAdd=function(name){items.forEach(function(it){if(it.name===name){it.q=Math.min(99,it.q+1);it.num.textContent=it.q}});tot();dlg.showModal();setTimeout(initMap,50)};
 function sum(){return items.reduce(function(a,i){return a+i.q*i.price},0)}
 function tot(){var t=sum();g('ot').textContent='Total: ₹'+t+(t>0&&t<200?'  (minimum order ₹200, add ₹'+(200-t)+' more)':'');payUI()}
@@ -152,12 +153,14 @@ g('ob').onclick=function(){
   if(!/^\d{6}$/.test(val('op')))bad.push('pincode');
   if((window.L&&!loc)||(loc&&km>5))bad.push('location (within 5 km)');
   if(list.length&&sum()<200){g('oe').textContent='Minimum order is ₹200. Please add items worth ₹'+(200-sum())+' more.';return}
-  if(pm()==='upi'&&!g('opd').checked)bad.push('payment (tick "I have paid")');
+    if(pm()==='upi'&&!g('opd').checked)bad.push('payment (tick "I have paid")');
+  if(pm()==='upi'){var sf=g('osc').files[0];if(!sf)bad.push('payment screenshot (zaroori)');else if(!/^image\//.test(sf.type)||sf.size>10*1024*1024)bad.push('screenshot (sirf photo, 10 MB tak)')}
   if(bad.length){g('oe').textContent='Please check: '+bad.join(', ');return}
   var msg='*New Order*\n'+list.map(function(i){return '- '+i.name+' x '+i.q+' plate = ₹'+i.q*i.price}).join('\n')+'\n*Total: ₹'+list.reduce(function(a,i){return a+i.q*i.price},0)+'*'+'\n\n*Customer*\nName: '+val('on')+'\nMobile: '+val('om')+(val('oem')?'\nEmail: '+val('oem'):'')+'\n\n*Address*\n'+addr()+'\nAddress map: https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr())+(loc?'\nDistance: '+km.toFixed(1)+' km\nMap: https://www.google.com/maps?q='+loc[0].toFixed(6)+','+loc[1].toFixed(6):'\nDistance: not confirmed (check 5 km)')+'\n\n*Payment:* '+(pm()==='upi'?'UPI, paid ₹'+sum()+' (screenshot will be sent)':'Cash on delivery')+(val('ox')?'\n\nNote: '+val('ox'):'');
   var u='https://wa.me/918081177892?text='+encodeURIComponent(msg);
   g('oe').innerHTML='Press <b>Send</b> in WhatsApp. If it did not open, <a target="_blank" rel="noopener" href="'+u+'">tap here</a>.';
   open_(u);
+    if(pm()==='upi'){var sf2=g('osc').files[0],b2=document.createElement('button');b2.type='button';b2.className='btn';b2.textContent='📤 Ab screenshot bhi bhejein';b2.onclick=function(){if(navigator.canShare&&navigator.canShare({files:[sf2]})){navigator.share({files:[sf2],title:'Payment screenshot'}).catch(function(){})}else{g('oe').textContent='WhatsApp chat mein 📎 dabakar apna payment screenshot bhejein.'}};g('oe').appendChild(document.createElement('br'));g('oe').appendChild(b2);g('oe').appendChild(document.createElement('br'));g('oe').appendChild(document.createTextNode('Order message ke baad WhatsApp mein screenshot bhi zaroor bhejein.'))}
 };
 })();
 

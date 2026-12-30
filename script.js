@@ -105,7 +105,7 @@ var UPI='paytmqr72non5@ptys';
 function pm(){return document.querySelector('input[name=pm]:checked').value}
 function payUI(){
   var u=pm()==='upi',t=sum();g('upib').hidden=!u;if(!u)return;
-  g('upia').hidden=g('upiq').hidden=g('upg').hidden=t<200;if(t<200)return;
+  g('upia').hidden=g('upg').hidden=t<200;if(t<200)return;
   var url='upi://pay?pa='+UPI+'&pn='+encodeURIComponent('Ayush Gupta')+'&am='+t+'&cu=INR&tn='+encodeURIComponent('Order payment');
   var qs=url.split('?')[1];g('upia').textContent='Other UPI app (₹'+t+')';g('upia').href=url;g('upp').href='phonepe://pay?'+qs;g('upgp').href='gpay://upi/pay?'+qs;g('upt').href='paytmmp://pay?'+qs;
   try{var q=qrcode(0,'M');q.addData(url);q.make();g('upiq').src=q.createDataURL(5,6)}catch(e){g('upiq').hidden=true}
